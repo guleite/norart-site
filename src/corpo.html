@@ -21,7 +21,9 @@
     </a>
     <nav class="menu" aria-label="Principal">
       <a href="#inicio" data-nav="inicio">Início</a>
-      <a href="#produtos" data-nav="produtos">Produtos</a>
+      <a href="#produtos" data-nav="produtos">Molduras</a>
+      <a href="#porta-retratos" data-nav="porta-retratos">Porta-retratos</a>
+      <a href="#bandejas" data-nav="bandejas">Bandejas</a>
       <a href="#provador" data-nav="provador">Provador</a>
       <a href="#projetos" data-nav="projetos">Projetos</a>
       <a href="#sobre" data-nav="sobre">Sobre</a>
@@ -34,11 +36,13 @@
 
 <nav class="menu-mobile" id="menuMobile" aria-label="Menu" hidden>
   <a href="#inicio"><small>01</small>Início</a>
-  <a href="#produtos"><small>02</small>Produtos</a>
-  <a href="#provador"><small>03</small>Provador</a>
-  <a href="#projetos"><small>04</small>Projetos</a>
-  <a href="#sobre"><small>05</small>Sobre</a>
-  <a href="#contato"><small>06</small>Contato</a>
+  <a href="#produtos"><small>02</small>Molduras e vidros</a>
+  <a href="#porta-retratos"><small>03</small>Porta-retratos</a>
+  <a href="#bandejas"><small>04</small>Bandejas</a>
+  <a href="#provador"><small>05</small>Provador</a>
+  <a href="#projetos"><small>06</small>Projetos</a>
+  <a href="#sobre"><small>07</small>Sobre</a>
+  <a href="#contato"><small>08</small>Contato</a>
   <a class="btn btn--escuro" href="#contato">Pedir orçamento</a>
 </nav>
 
@@ -60,17 +64,17 @@
         </div>
       </div>
     </div>
-    <a class="destaque" id="destaque" href="#produto-barroca">
-      <div class="destaque__img"><img id="destaqueImg" src="img/molduras/barroca.jpg" alt=""></div>
+    <a class="destaque" id="destaque" href="#produto-dourada-larga">
+      <div class="destaque__img"><img id="destaqueImg" src="img/catalogo/molduras/dourada-larga-1p.jpg" alt=""></div>
       <div>
         <small>Em destaque</small>
-        <b id="destaqueNome">Barroca Ouro Velho</b>
-        <span id="destaqueInfo">Perfil 9 cm · Clássica</span>
+        <b id="destaqueNome">Dourada Lisa Larga</b>
+        <span id="destaqueInfo">Perfil largo · Clássica dourada</span>
         <div class="destaque__pontos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       </div>
     </a>
     <div class="hero__base">
-      <div class="wrap"><ul class="hero__cats sobe"><li>Molduras</li><li>Vidros</li><li>Espelhos</li><li>Instalação</li></ul></div>
+      <div class="wrap"><ul class="hero__cats sobe"><li>Molduras</li><li>Porta-retratos</li><li>Bandejas</li><li>Vidros e espelhos</li><li>Instalação</li></ul></div>
     </div>
   </section>
 
@@ -117,9 +121,43 @@
           <p class="rotulo rv">Seleção</p>
           <h2 class="h2 rv">Molduras para <em>cada obra.</em></h2>
         </div>
-        <a class="link cab__acao rv" href="#produtos">Ver todas as molduras <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="link cab__acao rv" href="#produtos">Ver as 12 molduras <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
       </div>
       <div class="produtos" id="selecaoHome"></div>
+    </div>
+  </section>
+
+  <section class="secao presentes" aria-labelledby="tituloPresentes">
+    <div class="wrap">
+      <div class="cab">
+        <div>
+          <p class="rotulo rv">Presentes e decoração</p>
+          <h2 class="h2 rv" id="tituloPresentes">Porta-retratos e bandejas <em>para completar a casa.</em></h2>
+        </div>
+        <p class="lead rv" style="--d:.1s">Peças para estantes, aparadores, penteadeiras e lavabos, escolhidas com o mesmo cuidado das nossas molduras. Veja o catálogo e chame a gente no WhatsApp para saber cores e valores.</p>
+      </div>
+      <div class="presentes__grade">
+        <article class="presente rv">
+          <a class="presente__foto rv-img" href="#porta-retratos" tabindex="-1" aria-hidden="true"><img src="img/catalogo/porta-retratos/madreperola-3.jpg" alt="" loading="lazy"></a>
+          <div class="presente__txt">
+            <p class="presente__conta">10 modelos</p>
+            <h3><a href="#porta-retratos">Porta-retratos</a></h3>
+            <p>Tweed, palhinha, madrepérola, couro, juta e cores vivas para as fotos que merecem ficar à vista.</p>
+            <div class="mini-itens" data-vitrine="porta-retratos" data-ids="tweed,palhinha-marinho,couro-caramelo,amarelo"></div>
+            <a class="link" href="#porta-retratos">Ver porta-retratos <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          </div>
+        </article>
+        <article class="presente rv" style="--d:.1s">
+          <a class="presente__foto rv-img" href="#bandejas" tabindex="-1" aria-hidden="true"><img src="img/catalogo/bandejas/branca-pes-dourados-3.jpg" alt="" loading="lazy"></a>
+          <div class="presente__txt">
+            <p class="presente__conta">10 modelos</p>
+            <h3><a href="#bandejas">Bandejas</a></h3>
+            <p>Espelhadas, de vidro, de madeira e com pés dourados, para organizar perfumes, servir drinks ou compor a mesa de centro.</p>
+            <div class="mini-itens" data-vitrine="bandejas" data-ids="espelhada,madeira-pes-dourados,preta-fume,madeira-mel"></div>
+            <a class="link" href="#bandejas">Ver bandejas <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -231,13 +269,16 @@
     <div class="wrap">
       <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span>Produtos</span></nav>
       <div class="grade">
-        <h1 class="h1 rv">Produtos</h1>
+        <h1 class="h1 rv">Molduras <em>e vidros</em></h1>
         <p class="lead rv" style="--d:.1s">Molduras, passe-partouts, vidros e espelhos sob medida. Cada projeto recebe orientação personalizada antes da produção.</p>
       </div>
-      <div class="filtros" role="group" aria-label="Filtrar produtos" style="margin-top:36px">
-        <button class="filtro" type="button" data-cat="todos" aria-pressed="true">Todos</button>
-        <button class="filtro" type="button" data-cat="molduras" aria-pressed="false">Molduras</button>
-        <button class="filtro" type="button" data-cat="vidros" aria-pressed="false">Vidros e espelhos</button>
+      <div class="filtros-linha" style="margin-top:36px">
+        <div class="filtros" role="group" aria-label="Filtrar produtos">
+          <button class="filtro" type="button" data-cat="todos" aria-pressed="true">Todos</button>
+          <button class="filtro" type="button" data-cat="molduras" aria-pressed="false">Molduras</button>
+          <button class="filtro" type="button" data-cat="vidros" aria-pressed="false">Vidros e espelhos</button>
+        </div>
+        <p class="ver-tambem">Veja também <a class="link" href="#porta-retratos">Porta-retratos</a> <a class="link" href="#bandejas">Bandejas</a></p>
       </div>
     </div>
   </header>
@@ -245,10 +286,17 @@
   <section class="secao" data-grupo="molduras">
     <div class="wrap">
       <div class="cab">
-        <div><p class="rotulo rv">Linha de molduras</p><h2 class="h2 rv">Oito perfis, <em>infinitas combinações.</em></h2></div>
-        <p class="lead rv" style="--d:.1s">Toque em uma moldura para ver detalhes, provar na parede e pedir orçamento.</p>
+        <div><p class="rotulo rv">Catálogo de molduras</p><h2 class="h2 rv">Doze molduras, <em>muitas combinações.</em></h2></div>
+        <p class="lead rv" style="--d:.1s">Clássicas douradas, madeiras e cores. Toque em uma moldura para ver as fotos, simular na parede e pedir orçamento pelo WhatsApp.</p>
       </div>
-      <div class="produtos" id="gradeMolduras"></div>
+      <div class="filtros filtros--sub rv" role="group" aria-label="Filtrar molduras por estilo" data-alvo="gradeMolduras" data-attr="linha">
+        <button class="filtro" type="button" data-subfiltro="todos" aria-pressed="true">Todas</button>
+        <button class="filtro" type="button" data-subfiltro="classicas" aria-pressed="false">Clássicas douradas</button>
+        <button class="filtro" type="button" data-subfiltro="madeiras" aria-pressed="false">Madeiras</button>
+        <button class="filtro" type="button" data-subfiltro="cores" aria-pressed="false">Cores</button>
+      </div>
+      <div class="produtos produtos--catalogo" id="gradeMolduras"></div>
+      <p class="catalogo-nota rv">Catálogo para consulta: não vendemos pelo site. Cada moldura é cortada sob medida para a sua obra, e o orçamento é feito pela nossa equipe.</p>
     </div>
   </section>
 
@@ -335,7 +383,7 @@
         <div class="miniaturas" id="prodMinis"></div>
       </div>
       <div class="info-prod">
-        <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span><a href="#produtos">Produtos</a></span><span id="prodMiga">Moldura</span></nav>
+        <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span><a href="#produtos">Molduras</a></span><span id="prodMiga">Moldura</span></nav>
         <p class="rotulo" id="prodLinha">Linha</p>
         <h1 class="h1" id="prodNome">Moldura</h1>
         <p class="lead" id="prodDesc" style="margin-top:0"></p>
@@ -352,6 +400,108 @@
     <div class="wrap">
       <div class="cab"><div><p class="rotulo">Outras molduras</p><h2 class="h2">Combine <em>com calma.</em></h2></div><a class="link cab__acao" href="#produtos">Ver todas <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
       <div class="produtos" id="prodOutras"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PORTA-RETRATOS ================= -->
+<div class="vista" data-vista="porta-retratos" hidden>
+  <header class="pagina-cab">
+    <div class="wrap">
+      <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span>Porta-retratos</span></nav>
+      <div class="grade">
+        <h1 class="h1 rv">Porta-<em>retratos</em></h1>
+        <p class="lead rv" style="--d:.1s">Texturas, cores e clássicos para as fotos que merecem ficar à vista. Toque em uma peça para ver mais fotos e peça pelo WhatsApp.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar porta-retratos" data-alvo="grade-porta-retratos" data-attr="tipo" style="margin-top:36px">
+        <button class="filtro" type="button" data-subfiltro="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" type="button" data-subfiltro="texturas" aria-pressed="false">Texturas</button>
+        <button class="filtro" type="button" data-subfiltro="cores" aria-pressed="false">Cores</button>
+        <button class="filtro" type="button" data-subfiltro="classicos" aria-pressed="false">Clássicos</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="secao--curta">
+    <div class="wrap">
+      <div class="produtos produtos--catalogo" id="grade-porta-retratos"></div>
+    </div>
+  </section>
+
+  <section class="secao areia">
+    <div class="wrap como">
+      <div class="como__txt">
+        <p class="rotulo rv">Como comprar</p>
+        <h2 class="h2 rv">Escolha aqui, <em>finalize no WhatsApp.</em></h2>
+        <p class="lead rv" style="--d:.1s">O site é um catálogo e não faz vendas online. Nossa equipe confirma valores, cores e disponibilidade pelo WhatsApp, e você também pode visitar a nossa loja na Asa Sul.</p>
+        <a class="btn btn--escuro rv" style="--d:.16s;margin-top:32px" data-zap-msg="Olá, Norart! Vi os porta-retratos no catálogo do site e gostaria de saber valores e disponibilidade." href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
+      </div>
+      <ol class="como__passos">
+        <li class="rv"><small>01</small><b>Escolha a peça</b><span>Toque na foto para ver o detalhe, o ambiente e a descrição.</span></li>
+        <li class="rv" style="--d:.08s"><small>02</small><b>Chame no WhatsApp</b><span>O botão de cada peça já envia o nome dela para a nossa equipe.</span></li>
+        <li class="rv" style="--d:.16s"><small>03</small><b>Combine os detalhes</b><span>Informamos valores e disponibilidade e acertamos com você o restante.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao--curta">
+    <div class="wrap">
+      <div class="cab"><div><p class="rotulo rv">Veja também</p><h2 class="h2 rv">Outras peças <em>da Norart.</em></h2></div></div>
+      <div class="ladrilhos ladrilhos--2">
+        <a class="ladrilho rv-img" style="--d:0s" href="#bandejas"><img src="img/catalogo/bandejas/madeira-pes-dourados-3.jpg" alt="Bandeja de madeira com espelho e pés dourados numa penteadeira" loading="lazy"><span>Bandejas <svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+        <a class="ladrilho rv-img" style="--d:.1s" href="#produtos"><img src="img/catalogo/molduras/dourada-larga-3.jpg" alt="Quadro em moldura dourada larga numa sala clara" loading="lazy"><span>Molduras <svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= BANDEJAS ================= -->
+<div class="vista" data-vista="bandejas" hidden>
+  <header class="pagina-cab">
+    <div class="wrap">
+      <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span>Bandejas</span></nav>
+      <div class="grade">
+        <h1 class="h1 rv">Bandejas</h1>
+        <p class="lead rv" style="--d:.1s">Espelhadas, de vidro, de madeira e com pés dourados, para organizar, servir e decorar. Toque em uma peça para ver mais fotos e peça pelo WhatsApp.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar bandejas" data-alvo="grade-bandejas" data-attr="tipo" style="margin-top:36px">
+        <button class="filtro" type="button" data-subfiltro="todos" aria-pressed="true">Todas</button>
+        <button class="filtro" type="button" data-subfiltro="espelhadas" aria-pressed="false">Espelho e vidro</button>
+        <button class="filtro" type="button" data-subfiltro="pes" aria-pressed="false">Com pés</button>
+        <button class="filtro" type="button" data-subfiltro="madeira" aria-pressed="false">Madeira</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="secao--curta">
+    <div class="wrap">
+      <div class="produtos produtos--catalogo" id="grade-bandejas"></div>
+    </div>
+  </section>
+
+  <section class="secao areia">
+    <div class="wrap como">
+      <div class="como__txt">
+        <p class="rotulo rv">Como comprar</p>
+        <h2 class="h2 rv">Escolha aqui, <em>finalize no WhatsApp.</em></h2>
+        <p class="lead rv" style="--d:.1s">O site é um catálogo e não faz vendas online. Nossa equipe confirma valores, cores e disponibilidade pelo WhatsApp, e você também pode visitar a nossa loja na Asa Sul.</p>
+        <a class="btn btn--escuro rv" style="--d:.16s;margin-top:32px" data-zap-msg="Olá, Norart! Vi as bandejas no catálogo do site e gostaria de saber valores e disponibilidade." href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar no WhatsApp</a>
+      </div>
+      <ol class="como__passos">
+        <li class="rv"><small>01</small><b>Escolha a peça</b><span>Toque na foto para ver o detalhe, o ambiente e a descrição.</span></li>
+        <li class="rv" style="--d:.08s"><small>02</small><b>Chame no WhatsApp</b><span>O botão de cada peça já envia o nome dela para a nossa equipe.</span></li>
+        <li class="rv" style="--d:.16s"><small>03</small><b>Combine os detalhes</b><span>Informamos valores e disponibilidade e acertamos com você o restante.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao--curta">
+    <div class="wrap">
+      <div class="cab"><div><p class="rotulo rv">Veja também</p><h2 class="h2 rv">Outras peças <em>da Norart.</em></h2></div></div>
+      <div class="ladrilhos ladrilhos--2">
+        <a class="ladrilho rv-img" style="--d:0s" href="#porta-retratos"><img src="img/catalogo/porta-retratos/tweed-3.jpg" alt="Porta-retrato de tweed numa mesa lateral" loading="lazy"><span>Porta-retratos <svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+        <a class="ladrilho rv-img" style="--d:.1s" href="#produtos"><img src="img/catalogo/molduras/folhagem-3.jpg" alt="Pintura em moldura dourada patinada sobre aparador" loading="lazy"><span>Molduras <svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+      </div>
     </div>
   </section>
 </div>
@@ -393,7 +543,7 @@
             <div class="amostras" role="radiogroup" aria-label="Imagem da simulação">
               <label class="amostra"><input type="radio" name="arte" value="abstrata" checked><img src="img/obra-abstrata.jpg" alt=""><small>Pintura</small></label>
               <label class="amostra"><input type="radio" name="arte" value="ipe"><img src="img/obra-ipe.jpg" alt=""><small>Fotografia</small></label>
-              <label class="amostra" id="amostraSua" hidden><input type="radio" name="arte" value="sua"><img id="amostraSuaImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><small>Sua foto</small></label>
+              <label class="amostra" id="amostraSua" hidden><input type="radio" name="arte" value="sua"><img id="amostraSuaImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><small>Sua foto</small></label>
             </div>
           </div>
           <input class="sr" type="file" id="arquivo" accept="image/*">
@@ -426,7 +576,7 @@
       <div>
         <p class="rotulo rv">Antes e depois</p>
         <h2 class="h2 rv">Uma parede vazia pode ganhar <em>uma nova história.</em></h2>
-        <p class="lead rv" style="--d:.1s">Arraste a linha para comparar a mesma sala com e sem o quadro: fotografia do ipê, moldura nogueira, passe-partout branco e vidro antirreflexo.</p>
+        <p class="lead rv" style="--d:.1s">Arraste a linha para comparar a mesma sala com e sem o quadro: fotografia do ipê, moldura caixa freijó, passe-partout branco e vidro antirreflexo.</p>
       </div>
       <div class="ad rv-img" id="ad">
         <div class="cena ad__depois" id="adDepois"><img class="cena__foto" src="img/cena-sala.jpg" alt=""></div>
@@ -761,8 +911,8 @@
         <a class="marca" href="#inicio" aria-label="Norart, página inicial"><img class="marca__logo" src="img/logo-norart-clara.png" width="842" height="247" alt="" loading="lazy"></a>
         <p class="rodape__frase">Sua obra merece uma moldura à altura.</p>
       </div>
-      <div><h3>Navegue</h3><ul><li><a href="#produtos">Produtos</a></li><li><a href="#provador">Provador de molduras</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sobre">Sobre a Norart</a></li></ul></div>
-      <div><h3>Produtos</h3><ul><li><a href="#produtos" data-filtro="molduras">Molduras</a></li><li><a href="#produtos" data-filtro="vidros">Vidros e espelhos</a></li><li><a href="#produtos" data-filtro="molduras">Passe-partout</a></li><li><a href="#contato">Orçamento</a></li></ul></div>
+      <div><h3>Navegue</h3><ul><li><a href="#produtos">Molduras e vidros</a></li><li><a href="#porta-retratos">Porta-retratos</a></li><li><a href="#bandejas">Bandejas</a></li><li><a href="#provador">Provador de molduras</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#sobre">Sobre a Norart</a></li></ul></div>
+      <div><h3>Produtos</h3><ul><li><a href="#produtos" data-filtro="molduras">Molduras</a></li><li><a href="#porta-retratos">Porta-retratos</a></li><li><a href="#bandejas">Bandejas</a></li><li><a href="#produtos" data-filtro="vidros">Vidros e espelhos</a></li><li><a href="#contato">Orçamento</a></li></ul></div>
       <div><h3>Contato</h3><ul><li>CLS 213, Bloco B, Loja 37</li><li>Asa Sul, Brasília - DF</li><li><a data-zap="geral" href="https://wa.me/5561981532529" target="_blank" rel="noopener">(61) 98153-2529</a></li><li>(61) 3346-0012 · 3346-0121</li><li><a href="https://www.instagram.com/norartmolduras/" target="_blank" rel="noopener">@norartmolduras</a></li></ul></div>
     </div>
     <div class="rodape__base"><span>© <span id="ano">2026</span> Norart Molduras, Vidros e Decoração</span><span>Prévia de layout para aprovação. Algumas imagens são ilustrativas.</span></div>
@@ -773,7 +923,7 @@
 
 <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitulo">
   <button class="icone-btn lb__fechar" type="button" id="lbFechar" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
-  <div class="lb__foto"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div>
+  <div class="lb__foto"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
   <div class="lb__info">
     <p class="rotulo" id="lbTags" style="margin:0"></p>
     <h3 id="lbTitulo"></h3>
@@ -781,6 +931,24 @@
     <dl><dt>Produto</dt><dd id="lbProd"></dd><dt>Acabamento</dt><dd id="lbAcab"></dd><dt>Ambiente</dt><dd id="lbAmb"></dd></dl>
     <a class="btn btn--escuro" id="lbZap" href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Quero um projeto assim</a>
     <div class="lb__nav"><button class="icone-btn" type="button" id="lbAnt" aria-label="Projeto anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button><button class="icone-btn" type="button" id="lbProx" aria-label="Próximo projeto"><svg aria-hidden="true"><use href="#i-dir"/></svg></button></div>
+  </div>
+</dialog>
+
+<dialog class="lightbox item-dlg" id="itemDlg" aria-labelledby="itemNome">
+  <button class="icone-btn lb__fechar" type="button" id="itemFechar" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="lb__foto"><img id="itemImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+  <div class="lb__info">
+    <p class="rotulo" id="itemCat" style="margin:0"></p>
+    <h3 id="itemNome"></h3>
+    <p id="itemDesc"></p>
+    <div class="item-dlg__minis" id="itemMinis" role="group" aria-label="Fotos da peça">
+      <button type="button" data-foto="1" aria-pressed="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Foto</span></button>
+      <button type="button" data-foto="2" aria-pressed="false"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Detalhe</span></button>
+      <button type="button" data-foto="3" aria-pressed="false"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Ambiente</span></button>
+    </div>
+    <dl><dt>Material</dt><dd id="itemMat"></dd><dt>Onde usar</dt><dd id="itemUso"></dd><dt>Valores</dt><dd>Sob consulta pelo WhatsApp</dd></dl>
+    <a class="btn btn--escuro" id="itemZap" href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir pelo WhatsApp</a>
+    <div class="lb__nav"><button class="icone-btn" type="button" id="itemAnt" aria-label="Peça anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button><span class="item-dlg__pos" id="itemPos"></span><button class="icone-btn" type="button" id="itemProx" aria-label="Próxima peça"><svg aria-hidden="true"><use href="#i-dir"/></svg></button></div>
   </div>
 </dialog>
 

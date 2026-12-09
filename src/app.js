@@ -22,17 +22,69 @@ function copiar(texto){
 if(!REDUZ)document.documentElement.classList.add('anima');
 
 /* ================= dados ================= */
+/* Molduras do catálogo. As fotos ficam em img/catalogo/molduras/<id>-1.jpg (fundo branco),
+   -2.jpg (detalhe) e -3.jpg (ambientada); -1p.jpg é a miniatura dos cartões.
+   img/molduras/<id>.jpg é a textura usada pelo provador (border-image), e "slice" diz onde a
+   moldura termina nessa textura. "perfil" é a largura aproximada em cm, usada só na escala
+   da simulação. */
 const MOLDURAS=[
-  {id:'filete',nome:'Filete Ouro',perfil:2,tom:'Dourado acetinado',linha:'Contemporânea',slice:[98,97,97,98],desc:'Perfil fino em folha de ouro acetinada, que emoldura sem competir com a obra.',indicacao:'Gravuras, fotografias e pinturas de tons quentes'},
-  {id:'barroca',nome:'Barroca Ouro Velho',perfil:9,tom:'Ouro envelhecido',linha:'Clássica',slice:[221,236,236,218],prazo:'7 a 10 dias úteis',desc:'Entalhes em folhas de acanto, conchas nos cantos e fileira de pérolas, com douração envelhecida.',indicacao:'Retratos, espelhos de destaque e obras clássicas'},
-  {id:'preta',nome:'Caixa Preta Fosca',perfil:3,tom:'Preto fosco',linha:'Contemporânea',slice:[127,117,114,132],desc:'Perfil reto com pintura preta fosca, que dá peso gráfico à composição.',indicacao:'Fotografias, gravuras e obras em preto e branco'},
-  {id:'branca',nome:'Branca Laqueada',perfil:3.5,tom:'Laca branca',linha:'Contemporânea',slice:[86,86,86,86],desc:'Laca branca com degrau interno suave, leve e luminosa.',indicacao:'Ambientes claros, quadros infantis e composições leves'},
-  {id:'freijo',nome:'Freijó Natural',perfil:4,tom:'Madeira clara',linha:'Madeira natural',slice:[239,238,238,238],desc:'Madeira clara de veios retos com acabamento a óleo fosco.',indicacao:'Fotografias de natureza e ambientes com linho e palha'},
-  {id:'nogueira',nome:'Nogueira',perfil:5,tom:'Madeira escura',linha:'Madeira natural',slice:[226,225,226,226],desc:'Madeira escura com perfil escalonado e pequeno canal interno.',indicacao:'Salas com marcenaria e obras de cores intensas'},
-  {id:'prata',nome:'Prata Escovada',perfil:1.5,tom:'Alumínio escovado',linha:'Minimalista',slice:[64,54,54,64],desc:'Alumínio escovado ultrafino, discreto e contemporâneo.',indicacao:'Pôsteres, diplomas e composições modernas'},
-  {id:'americana',nome:'Caixa Americana Carvalho',perfil:2.5,tom:'Carvalho natural',linha:'Para telas',slice:[103,103,103,103],semPasse:true,desc:'A tela flutua dentro da moldura, com um respiro escuro em volta. Feita para pinturas em tela, sem vidro.',indicacao:'Pinturas em tela'}
+  {id:'folhagem',nome:'Dourada Folhagem Patinada',grupo:'classicas',perfil:8,slice:159,tom:'Dourado com pátina escura',desc:'Perfil largo com folhagens em relevo e acabamento dourado patinado. A pátina escurece o fundo dos entalhes e deixa o ouro aparecer só nos relevos, com o ar das molduras de museu.',indicacao:'Pinturas a óleo, retratos e paisagens clássicas'},
+  {id:'barroca',nome:'Dourada Barroca Envelhecida',grupo:'classicas',perfil:9,slice:157,tom:'Ouro envelhecido sobre fundo escuro',desc:'Volutas e ornamentos barrocos sobre fundo escurecido, com a douração gasta de propósito nos pontos altos. É a moldura de aparência mais antiga da coleção.',indicacao:'Naturezas-mortas, obras sacras e espelhos de destaque'},
+  {id:'dourada-larga',nome:'Dourada Lisa Larga',grupo:'classicas',perfil:8,slice:150,tom:'Dourado brilhante',desc:'Perfil largo e côncavo em dourado luminoso, sem ornamentos. Tem a nobreza da folha de ouro com linhas limpas, que também funcionam em ambientes contemporâneos.',indicacao:'Telas abstratas, gravuras e obras de grande formato'},
+  {id:'espelho-dourado',nome:'Espelho Dourado Ornamentado',grupo:'classicas',perfil:7,slice:122,tom:'Dourado envelhecido',espelho:true,desc:'Moldura ornamentada com arabescos e fileira de contas, montada com espelho. Amplia o ambiente e vira peça de destaque sobre aparadores e lareiras.',indicacao:'Halls, salas de jantar e lavabos'},
+  {id:'caixa-freijo',nome:'Caixa Freijó com Paspatur',grupo:'madeiras',perfil:1.5,slice:56,tom:'Madeira clara em tom freijó',desc:'Caixa fina em tom freijó, madeira amazônica clara e estável, com paspatur branco que afasta a imagem do vidro e dá respiro à composição.',indicacao:'Fotografias, ampliações e gravuras'},
+  {id:'verde-oliva',nome:'Verde Oliva',grupo:'cores',perfil:5,slice:96,tom:'Verde oliva fosco',desc:'Perfil escalonado em verde oliva fosco, um tom terroso que conversa com plantas, linho e madeira. Traz cor sem pesar na parede.',indicacao:'Gravuras botânicas, desenhos e quartos'},
+  {id:'terracota',nome:'Terracota',grupo:'cores',perfil:4,slice:76,tom:'Terracota acetinado',desc:'Perfil com degraus suaves na cor do barro cozido. Aquece a parede e combina com obras de tons terrosos.',indicacao:'Ilustrações, abstratos quentes e salas com madeira e palha'},
+  {id:'pinus',nome:'Pinus Natural',grupo:'madeiras',perfil:4.5,slice:86,tom:'Madeira crua clara',desc:'Pinus em tom cru, uma madeira clara e leve de veios aparentes, com frisos no perfil. Deixa a obra como protagonista e combina com ambientes de estilo escandinavo.',indicacao:'Desenhos, fotografias e pôsteres'},
+  {id:'rosa',nome:'Rosa',grupo:'cores',perfil:4,slice:80,tom:'Rosa acetinado',desc:'Perfil reto e liso em rosa acetinado. Delicada e atual, dá um toque de cor sem disputar atenção com a imagem.',indicacao:'Quartos infantis, ilustrações e fotos de família'},
+  {id:'vermelha',nome:'Vermelha',grupo:'cores',perfil:3.5,slice:67,tom:'Vermelho laqueado',desc:'Laca vermelha de brilho intenso em perfil reto. Uma moldura de personalidade, que transforma o quadro no ponto focal da parede.',indicacao:'Pôsteres, arte pop e obras gráficas'},
+  {id:'jacaranda',nome:'Jacarandá Escuro',grupo:'madeiras',perfil:5,slice:101,tom:'Madeira escura em tom jacarandá',desc:'Acabamento inspirado no jacarandá, madeira brasileira de cerne escuro e veios pretos marcantes, uma das mais valorizadas da marcenaria tradicional. Sóbria e elegante.',indicacao:'Escritórios, gravuras em preto e branco e fotos de arquitetura'},
+  {id:'branca-patinada',nome:'Branca Patinada',grupo:'madeiras',perfil:3.5,slice:69,tom:'Branco com pátina',desc:'Branco com pátina leve, que deixa os veios da madeira aparecerem por baixo da pintura, no estilo decapê. Clara, rústica e acolhedora.',indicacao:'Fotografias de praia, aquarelas e ambientes claros'}
 ];
 const MOLD={};MOLDURAS.forEach(m=>MOLD[m.id]=m);
+const GRUPOS_MOLD={classicas:'Clássica dourada',madeiras:'Madeira',cores:'Cor'};
+const fotoMold=(id,n)=>'img/catalogo/molduras/'+id+'-'+n+'.jpg';
+const largura=M=>M.perfil>=6.5?'Perfil largo':M.perfil>=4?'Perfil médio':'Perfil fino';
+
+/* Porta-retratos e bandejas: catálogo para consulta. Não há venda online; cada peça
+   termina num pedido pelo WhatsApp. */
+const CATALOGO={
+  'porta-retratos':{
+    singular:'Porta-retrato',artigo:'o porta-retrato',pasta:'img/catalogo/porta-retratos/',
+    grupos:{texturas:'Texturas',cores:'Cores',classicos:'Clássicos'},
+    itens:[
+      {id:'tweed',nome:'Tweed Preto e Branco',grupo:'texturas',material:'Tecido tweed com fios dourados',desc:'Revestido em tecido tipo tweed, com trama preta e branca e fios dourados. Lembra a alfaiataria clássica e traz textura para estantes e mesas.',uso:'Estantes, escritórios e closets'},
+      {id:'palhinha-marinho',nome:'Palhinha Azul Marinho',grupo:'texturas',material:'Trama de palhinha em azul marinho',desc:'A trama da palhinha indiana, presente no mobiliário brasileiro desde os anos 1950, em versão azul marinho. Une o desenho artesanal a uma cor sóbria.',uso:'Quartos, mesas de cabeceira e escritórios'},
+      {id:'madreperola',nome:'Madrepérola',grupo:'texturas',material:'Mosaico de madrepérola com filete prateado',desc:'Mosaico de madrepérola com reflexos perolados e filete interno prateado. Uma peça luminosa e delicada, que valoriza fotos de casamento e de família.',uso:'Penteadeiras, aparadores e presentes'},
+      {id:'vidro-borda-preta',nome:'Vidro com Borda Preta',grupo:'classicos',material:'Vidro transparente com faixa preta',desc:'Placa de vidro transparente com uma faixa preta emoldurando a foto. A imagem parece flutuar, num visual leve e contemporâneo.',uso:'Escritórios, mesas de trabalho e ambientes modernos'},
+      {id:'couro-caramelo',nome:'Couro Caramelo',grupo:'texturas',material:'Revestimento em couro caramelo',desc:'Revestido em couro liso caramelo, com cantos bem marcados. Clássico e sóbrio, combina com madeira escura e com livros.',uso:'Escritórios, bibliotecas e presentes'},
+      {id:'juta',nome:'Juta Natural',grupo:'texturas',material:'Trama de fibra de juta',desc:'Trama em fibra natural de juta, em tom areia. Traz o aconchego das fibras naturais e valoriza o trabalho feito à mão.',uso:'Salas, varandas e casas de praia'},
+      {id:'vinho',nome:'Vinho Laqueado',grupo:'cores',material:'Laca vinho com filete dourado',desc:'Laca vinho de alto brilho com filete dourado por dentro. Elegante e tradicional, lembra os móveis clássicos de madeira nobre.',uso:'Escritórios, salas de estar e retratos de família'},
+      {id:'amarelo',nome:'Amarelo',grupo:'cores',material:'Perfil arredondado em amarelo',desc:'Perfil arredondado em amarelo vibrante. Alegre e luminoso, é ótimo para fotos de viagem, de crianças e de momentos felizes.',uso:'Quartos infantis, cozinhas e escritórios criativos'},
+      {id:'azul-royal',nome:'Azul Royal',grupo:'cores',material:'Perfil reto em azul royal',desc:'Perfil reto em azul royal intenso, de acabamento acetinado. Uma cor marcante, que se destaca em estantes claras.',uso:'Quartos, escritórios e decoração náutica'},
+      {id:'dourado-ornamentado',nome:'Dourado Ornamentado',grupo:'classicos',material:'Dourado envelhecido com relevos',desc:'Relevos ornamentados e fileira de contas em dourado envelhecido. A moldura clássica em escala de porta-retrato.',uso:'Retratos, fotos antigas e aparadores clássicos'}
+    ]
+  },
+  bandejas:{
+    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',
+    grupos:{espelhadas:'Espelho e vidro',pes:'Com pés',madeira:'Madeira'},
+    itens:[
+      {id:'espelhada',nome:'Espelhada',grupo:'espelhadas',material:'Espelho com bordas de vidro',desc:'Fundo e laterais retas em espelho, com bordas de vidro aparentes. Multiplica a luz e organiza perfumes, cremes e sabonetes no banheiro ou na penteadeira.',uso:'Banheiros, lavabos e penteadeiras'},
+      {id:'vidro-branco',nome:'Vidro Branco',grupo:'espelhadas',material:'Vidro pintado de branco',desc:'Vidro pintado de branco por baixo, com bordas transparentes. Clara e versátil, serve taças e drinks e também organiza o aparador.',uso:'Aparadores, bares e mesas postas'},
+      {id:'madeira-pes-dourados',nome:'Madeira com Espelho e Pés Dourados',grupo:'pes',material:'Madeira, espelho bisotado e pés dourados',desc:'Moldura de madeira com fundo de espelho bisotado, apoiada em quatro pés dourados trabalhados. Estilo clássico para perfumes e joias.',uso:'Penteadeiras, closets e mesas de cabeceira'},
+      {id:'branca-pes-dourados',nome:'Branca com Pés Dourados',grupo:'pes',material:'Laca branca, filete espelhado e pés dourados',desc:'Laca branca brilhante, filete espelhado e pés quadrados dourados. Limpa e sofisticada, valoriza velas, vasos e livros na mesa de centro.',uso:'Mesas de centro, aparadores e lavabos'},
+      {id:'preta-fume',nome:'Preta com Espelho Fumê',grupo:'pes',material:'Vidro preto, espelho fumê e pés dourados',desc:'Laterais em vidro preto com filetes dourados, fundo de espelho fumê e pés dourados. Elegante e noturna, combina com salas de madeira escura.',uso:'Mesas de centro, bares e escritórios'},
+      {id:'fume-alcas',nome:'Espelho Fumê com Alças Pretas',grupo:'espelhadas',material:'Espelho fumê e vidro preto',desc:'Placa de espelho fumê sobre base de vidro preto, com alças em degrau nas laterais. Plana e minimalista, apoia velas e objetos sem esconder o desenho da mesa.',uso:'Mesas de centro e aparadores'},
+      {id:'espelhada-inclinada',nome:'Espelhada com Laterais Inclinadas',grupo:'espelhadas',material:'Espelho com bordas de vidro',desc:'Laterais espelhadas abertas em ângulo, que refletem o que está dentro e deixam a peça mais leve. Perfeita para taças, decanters e cristais.',uso:'Bares, aparadores e salas de jantar'},
+      {id:'madeira-escura',nome:'Madeira Escura com Espelho',grupo:'madeira',material:'Madeira escura e espelho',desc:'Caixa alongada de madeira escura com fundo e paredes internas espelhadas. O espelho duplica velas e difusores e ilumina o canto do aparador.',uso:'Aparadores, halls de entrada e banheiros'},
+      {id:'madeira-mel',nome:'Madeira Mel com Espelho',grupo:'madeira',material:'Madeira em tom mel e espelho',desc:'O mesmo desenho alongado em madeira tom mel, de veios aparentes, com interior espelhado. Calorosa e natural.',uso:'Salas, aparadores e escritórios'},
+      {id:'madeira-clara',nome:'Madeira Clara com Espelho',grupo:'madeira',material:'Madeira clara e espelho',desc:'Versão em madeira clara natural, com interior espelhado. Leve e luminosa, funciona como centro de mesa com velas e vasos.',uso:'Mesas de jantar, aparadores e quartos'}
+    ]
+  }
+};
+Object.values(CATALOGO).forEach(C=>{C.porId={};C.itens.forEach(it=>C.porId[it.id]=it)});
+const fotoItem=(cat,id,n)=>CATALOGO[cat].pasta+id+'-'+n+'.jpg';
+const msgItem=(cat,it)=>'Olá, Norart! Vi '+CATALOGO[cat].artigo+' "'+it.nome+'" no catálogo do site e gostaria de saber valores e disponibilidade.';
 const PASSES={
   nenhum:{nome:'Sem'},
   branco:{nome:'Branco',cor:'#F8F6F1'},
@@ -70,12 +122,12 @@ const PROJETOS=[
   {img:'img/real/obj-cocar.jpg',r:0.5469,titulo:'Objeto afetivo',tags:'molduras residencial',cls:'',cat:'Molduras · Objetos',texto:'Peças artesanais fixadas sobre fundo claro em caixa de madeira, com profundidade para o volume.',produto:'Caixa em madeira',acab:'Fundo off-white',amb:'Residencial'},
   {img:'img/real/proj-fotografia.jpg',r:1.2382,titulo:'Obra autoral',tags:'molduras',cls:'',cat:'Molduras · Obra autoral',texto:'Obra recebendo moldura clara na loja, conferida peça por peça antes da entrega.',produto:'Moldura em madeira clara',acab:'Acabamento natural',amb:'Loja Norart'},
   {img:'img/real/proj-corporativo.jpg',r:1.2403,titulo:'Díptico no escritório',tags:'molduras corporativo',cls:'obra--larga',cat:'Molduras · Corporativo',texto:'Duas fotografias de árvores em molduras de madeira clara, alinhadas como um único painel.',produto:'Molduras em madeira clara',acab:'Passe-partout branco, vidro',amb:'Ambiente corporativo'},
-  {img:'img/proj-quarto.jpg',r:1.3273,titulo:'Fotografia do ipê no quarto',tags:'molduras residencial',cls:'obra--larga',cat:'Molduras · Residencial',texto:'Fotografia de paisagem do cerrado em moldura fina de madeira clara, sobre a cabeceira.',produto:'Moldura Freijó Natural',acab:'Madeira natural, vidro antirreflexo',amb:'Residencial'},
+  {img:'img/proj-quarto.jpg',r:1.3273,titulo:'Fotografia do ipê no quarto',tags:'molduras residencial',cls:'obra--larga',cat:'Molduras · Residencial',texto:'Fotografia de paisagem do cerrado em moldura fina de madeira clara, sobre a cabeceira.',produto:'Moldura em madeira clara',acab:'Madeira natural, vidro antirreflexo',amb:'Residencial'},
   {img:'img/real/obj-gravura-preta.jpg',r:0.8019,titulo:'Gravura em relevo',tags:'molduras residencial',cls:'',cat:'Molduras · Gravura',texto:'Gravura com relevo em moldura preta e passe-partout branco, que valoriza sombras e recortes.',produto:'Moldura preta com passe-partout',acab:'Passe-partout branco',amb:'Residencial'},
   {img:'img/proj-espelho-arco.jpg',r:0.8,titulo:'Espelho em arco',tags:'vidros residencial',cls:'',cat:'Espelhos · Residencial',texto:'Espelho de chão em arco com moldura metálica fina, apoiado na parede para ampliar a sala.',produto:'Espelho com moldura',acab:'Moldura metálica preta',amb:'Residencial'},
   {img:'img/real/obj-gravura-ave.jpg',r:0.9619,titulo:'Gravura minimalista',tags:'molduras residencial',cls:'',cat:'Molduras · Gravura',texto:'Gravura delicada com muito respiro, em moldura fina de madeira.',produto:'Moldura fina em madeira',acab:'Fundo branco amplo',amb:'Residencial'},
   {img:'img/cat-espelhos.jpg',r:0.8,titulo:'Espelho orgânico no lavabo',tags:'vidros residencial',cls:'',cat:'Espelhos · Residencial',texto:'Espelho de formato livre com iluminação de LED por trás, desenhado para a bancada.',produto:'Espelho orgânico',acab:'LED embutido',amb:'Residencial'},
-  {img:'img/proj-escritorio.jpg',r:1.3273,titulo:'Trio botânico',tags:'molduras residencial corporativo',cls:'obra--larga',cat:'Molduras · Escritório',texto:'Três gravuras botânicas em caixa preta com passe-partout branco largo, alinhadas sobre a mesa.',produto:'Caixa Preta Fosca',acab:'Passe-partout branco 6 cm',amb:'Escritório'},
+  {img:'img/proj-escritorio.jpg',r:1.3273,titulo:'Trio botânico',tags:'molduras residencial corporativo',cls:'obra--larga',cat:'Molduras · Escritório',texto:'Três gravuras botânicas em caixa preta com passe-partout branco largo, alinhadas sobre a mesa.',produto:'Caixa preta',acab:'Passe-partout branco 6 cm',amb:'Escritório'},
   {img:'img/proj-tampo.jpg',r:1.34,titulo:'Tampo de vidro',tags:'vidros residencial',cls:'',cat:'Vidros · Residencial',texto:'Vidro temperado com borda lapidada, cortado na medida do tampo para proteger a madeira.',produto:'Tampo de vidro temperado',acab:'Borda lapidada e polida',amb:'Sala de jantar'}
 ];
 
@@ -85,7 +137,7 @@ function criarQuadro(){const q=document.createElement('div');q.className='quadro
 function aplicarQuadro(q,c,s,pos){
   const M=MOLD[c.mold],md=medidas(c),P=PASSES[c.passe]||PASSES.nenhum;
   if(q.dataset.m!==M.id){
-    q.style.borderImageSource='url("img/molduras/'+M.id+'.jpg")';q.style.borderImageSlice=M.slice.join(' ');
+    q.style.borderImageSource='url("img/molduras/'+M.id+'.jpg")';q.style.borderImageSlice=String(M.slice);
     if(q.dataset.m&&!REDUZ){q.classList.remove('troca');void q.offsetWidth;q.classList.add('troca')}
     q.dataset.m=M.id;
   }
@@ -135,18 +187,24 @@ function contar(el){
 
 /* ================= cartões ================= */
 function cardMoldura(M,d){
-  return '<a class="produto rv" style="--d:'+(d||0)+'s" href="#produto-'+M.id+'"><div class="produto__img"><img src="img/molduras/'+M.id+'.jpg" alt="Moldura '+esc(M.nome)+'" loading="lazy"><span class="produto__selo">'+esc(M.linha)+'</span></div><div class="produto__corpo"><small>Moldura</small><b>'+esc(M.nome)+'</b><span>Perfil '+virg(M.perfil)+' cm · '+esc(M.tom)+'</span><span class="produto__acao" aria-hidden="true">'+SETA+'</span></div></a>';
+  return '<a class="produto produto--foto rv" style="--d:'+(d||0)+'s" href="#produto-'+M.id+'" data-linha="'+M.grupo+'"><div class="produto__img"><img src="'+fotoMold(M.id,'1p')+'" alt="Moldura '+esc(M.nome)+'" loading="lazy"><img class="produto__alt" src="'+fotoMold(M.id,'3p')+'" alt="" loading="lazy"><span class="produto__selo">'+esc(GRUPOS_MOLD[M.grupo])+'</span></div><div class="produto__corpo"><small>Moldura</small><b>'+esc(M.nome)+'</b><span>'+esc(M.tom)+'</span><span class="produto__acao" aria-hidden="true">'+SETA+'</span></div></a>';
+}
+function cardItem(cat,it,d){
+  const C=CATALOGO[cat];
+  return '<article class="produto produto--foto produto--'+cat+' item rv" style="--d:'+(d||0)+'s" data-tipo="'+it.grupo+'"><div class="produto__img"><img src="'+fotoItem(cat,it.id,'1p')+'" alt="'+esc(C.singular+' '+it.nome)+'" loading="lazy"><img class="produto__alt" src="'+fotoItem(cat,it.id,'3p')+'" alt="" loading="lazy"><span class="produto__selo">'+esc(C.grupos[it.grupo])+'</span></div><div class="produto__corpo"><small>'+esc(C.singular)+'</small><b><button class="item__abrir" type="button" data-cat="'+cat+'" data-id="'+it.id+'">'+esc(it.nome)+'</button></b><span>'+esc(it.material)+'</span><a class="produto__acao produto__zap" href="'+esc(zap(msgItem(cat,it)))+'" target="_blank" rel="noopener" aria-label="Pedir '+esc(it.nome)+' pelo WhatsApp" title="Pedir pelo WhatsApp"><svg aria-hidden="true"><use href="#i-zap"/></svg></a></div></article>';
 }
 function renderCartoes(){
-  $('#selecaoHome').innerHTML=['filete','barroca','nogueira','preta'].map((id,i)=>cardMoldura(MOLD[id],i*.08)).join('');
+  $('#selecaoHome').innerHTML=['folhagem','dourada-larga','verde-oliva','jacaranda'].map((id,i)=>cardMoldura(MOLD[id],i*.08)).join('');
   $('#gradeMolduras').innerHTML=MOLDURAS.map((M,i)=>cardMoldura(M,(i%4)*.08)).join('');
+  Object.keys(CATALOGO).forEach(cat=>{const g=$('#grade-'+cat);if(g)g.innerHTML=CATALOGO[cat].itens.map((it,i)=>cardItem(cat,it,(i%4)*.08)).join('')});
+  $$('[data-vitrine]').forEach(el=>{const cat=el.dataset.vitrine;el.innerHTML=el.dataset.ids.split(',').map(id=>{const it=CATALOGO[cat].porId[id];return'<button class="mini-item" type="button" data-cat="'+cat+'" data-id="'+id+'"><img src="'+fotoItem(cat,id,'1p')+'" alt="" loading="lazy"><span>'+esc(it.nome)+'</span></button>'}).join('')});
   $('#listaVidros').innerHTML=VIDROS_SERV.map(([n,t],i)=>'<li class="rv" style="--d:'+(i*.05)+'s"><small>0'+(i+1)+'</small><div><b>'+n+'</b><span>'+t+'</span></div><a class="link" href="'+esc(zap('Olá, Norart! Vim pelo site e gostaria de um orçamento de '+n.toLowerCase()+'.'))+'" target="_blank" rel="noopener">Orçar '+SETA+'</a></li>').join('');
   $('#gradeProj').innerHTML=PROJETOS.map((p,i)=>'<figure class="obra rv '+p.cls+'" tabindex="0" role="button" data-i="'+i+'" data-tags="'+p.tags+'" style="--d:'+((i%3)*.06)+'s"><img src="'+p.img+'" alt="'+esc(p.titulo)+'" loading="lazy"><figcaption><span>'+esc(p.cat)+'</span><b>'+esc(p.titulo)+'</b></figcaption></figure>').join('');
   observar(document);
 }
 
 /* ================= navegação entre páginas ================= */
-const VISTAS=['inicio','produtos','produto','provador','projetos','sobre','contato'];
+const VISTAS=['inicio','produtos','produto','porta-retratos','bandejas','provador','projetos','sobre','contato'];
 let vistaAtual='',filtroProdutos='todos';
 function rota(){
   let h=decodeURIComponent((location.hash||'#inicio').slice(1)),vista=h,arg=null;
@@ -158,7 +216,7 @@ function rota(){
   moverProvador(vista);
   if(mudou)window.scrollTo({top:0,behavior:'instant'});
   $$('.menu a').forEach(a=>a.classList.toggle('ativo',a.dataset.nav===(vista==='produto'?'produtos':vista)));
-  const titulos={inicio:'Norart Vidros e Molduras',produtos:'Produtos · Norart',produto:'Moldura · Norart',provador:'Provador de molduras · Norart',projetos:'Projetos · Norart',sobre:'Sobre a Norart',contato:'Contato · Norart'};
+  const titulos={inicio:'Norart Vidros e Molduras',produtos:'Molduras e vidros · Norart',produto:(MOLD[arg]?MOLD[arg].nome:'Moldura')+' · Norart','porta-retratos':'Porta-retratos · Norart',bandejas:'Bandejas · Norart',provador:'Provador de molduras · Norart',projetos:'Projetos · Norart',sobre:'Sobre a Norart',contato:'Contato · Norart'};
   document.title=titulos[vista];
   if(vista==='produtos')aplicarFiltroProdutos();
   if(vista==='produto')renderProduto(arg);
@@ -166,7 +224,7 @@ function rota(){
   atualizarZap(true);
 }
 function aplicarFiltroProdutos(){
-  $$('[data-vista="produtos"] .filtro').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===filtroProdutos?'true':'false'));
+  $$('[data-vista="produtos"] .filtro[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===filtroProdutos?'true':'false'));
   $$('[data-grupo]').forEach(s=>{s.hidden=!(filtroProdutos==='todos'||s.dataset.grupo===filtroProdutos)});
 }
 
@@ -196,18 +254,26 @@ function ligarTopo(){
     const rl=e.target.closest('[data-rolar]');
     if(rl&&vistaAtual==='inicio'){const alvo=$('#'+rl.dataset.rolar);if(alvo){e.preventDefault();window.scrollTo({top:alvo.getBoundingClientRect().top+window.scrollY-20,behavior:REDUZ?'auto':'smooth'})}}
   });
-  $$('[data-vista="produtos"] .filtro').forEach(b=>b.addEventListener('click',()=>{filtroProdutos=b.dataset.cat;aplicarFiltroProdutos();observar(document)}));
+  $$('[data-vista="produtos"] .filtro[data-cat]').forEach(b=>b.addEventListener('click',()=>{filtroProdutos=b.dataset.cat;aplicarFiltroProdutos();observar(document)}));
+  /* filtros internos dos catálogos (estilo da moldura, tipo de porta-retrato ou de bandeja) */
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-subfiltro]');if(!b)return;
+    const grupo=b.closest('[data-alvo]'),alvo=$('#'+grupo.dataset.alvo),v=b.dataset.subfiltro,attr=grupo.dataset.attr;
+    $$('[data-subfiltro]',grupo).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    $$('.produto',alvo).forEach(c=>{c.hidden=!(v==='todos'||c.dataset[attr]===v)});
+    observar(alvo);
+  });
 }
 
 /* ================= hero ================= */
 function ligarHero(){
-  const ids=['barroca','filete','nogueira'];let i=0;const card=$('#destaque');
+  const ids=['dourada-larga','folhagem','verde-oliva'];let i=0;const card=$('#destaque');
   const trocar=()=>{
     i=(i+1)%ids.length;const M=MOLD[ids[i]];card.classList.add('troca');
-    setTimeout(()=>{$('#destaqueImg').src='img/molduras/'+M.id+'.jpg';$('#destaqueNome').textContent=M.nome;$('#destaqueInfo').textContent='Perfil '+virg(M.perfil)+' cm · '+M.linha;card.href='#produto-'+M.id;$$('.destaque__pontos i').forEach((p,k)=>p.classList.toggle('on',k===i));card.classList.remove('troca')},450);
+    setTimeout(()=>{$('#destaqueImg').src=fotoMold(M.id,'1p');$('#destaqueNome').textContent=M.nome;$('#destaqueInfo').textContent=largura(M)+' · '+GRUPOS_MOLD[M.grupo];card.href='#produto-'+M.id;$$('.destaque__pontos i').forEach((p,k)=>p.classList.toggle('on',k===i));card.classList.remove('troca')},450);
   };
   if(!REDUZ)setInterval(()=>{if(vistaAtual==='inicio'&&!document.hidden&&window.scrollY<window.innerHeight)trocar()},4800);
-  ids.forEach(id=>{const im=new Image();im.src='img/molduras/'+id+'.jpg'});
+  ids.forEach(id=>{const im=new Image();im.src=fotoMold(id,'1p')});
 }
 
 /* ================= antes e depois ================= */
@@ -215,15 +281,15 @@ let qAD=null;
 function pintarAD(){
   const el=$('#adDepois');if(!el||!el.clientWidth)return;
   if(!qAD){qAD=criarQuadro();qAD.style.transition='none';el.appendChild(qAD)}
-  const c={mold:'nogueira',src:OBRAS.ipe.src,w:90,h:60,passe:'branco',passeW:6,vidro:'ar'};const md=medidas(c);
+  const c={mold:'caixa-freijo',src:OBRAS.ipe.src,w:90,h:60,passe:'branco',passeW:6,vidro:'ar'};const md=medidas(c);
   const L=layoutCena('sala',el.clientWidth,el.clientHeight,md.W,md.H);aplicarQuadro(qAD,c,L.s,L);
 }
 
 /* ================= provador ================= */
 const TAMS=[[20,30],[30,40],[40,50],[50,70],[60,90],[70,100]];
-const st=Object.assign({arte:'abstrata',moldura:'filete',passe:'marfim',passeW:7,vidro:'ar',tam:'50x70',w:50,h:70,orient:'auto',cena:'sala'},memo.get('norart-provador2',{}));
+const st=Object.assign({arte:'abstrata',moldura:'dourada-larga',passe:'marfim',passeW:7,vidro:'ar',tam:'50x70',w:50,h:70,orient:'auto',cena:'sala'},memo.get('norart-provador2',{}));
 if(st.arte==='sua'||!OBRAS[st.arte])st.arte='abstrata';
-if(!MOLD[st.moldura])st.moldura='filete';if(!PASSES[st.passe])st.passe='marfim';if(!VIDROS[st.vidro])st.vidro='ar';if(!CENAS[st.cena])st.cena='sala';
+if(!MOLD[st.moldura])st.moldura='dourada-larga';if(!PASSES[st.passe])st.passe='marfim';if(!VIDROS[st.vidro])st.vidro='ar';if(!CENAS[st.cena])st.cena='sala';
 function dimsObra(){
   if(st.tam==='outro')return[clamp(Math.round(+st.w)||50,10,200),clamp(Math.round(+st.h)||70,10,200)];
   const [a,b]=st.tam.split('x').map(Number);let o=st.orient;
@@ -233,7 +299,7 @@ function dimsObra(){
 function cfgAtual(){const [w,h]=dimsObra();return{mold:st.moldura,src:OBRAS[st.arte].src,w,h,passe:st.passe,passeW:+st.passeW,vidro:st.vidro}}
 function descrever(c){
   const md=medidas(c),M=MOLD[c.mold];
-  return{titulo:'Quadro '+c.w+' × '+c.h+' cm',linhas:['Moldura: '+M.nome+' ('+virg(M.perfil)+' cm)',md.p?'Passe-partout: '+PASSES[c.passe].nome.toLowerCase()+', '+md.p+' cm':'Sem passe-partout','Vidro: '+VIDROS[c.vidro].nome.toLowerCase(),'Medida final: '+virg(md.W)+' × '+virg(md.H)+' cm']};
+  return{titulo:'Quadro '+c.w+' × '+c.h+' cm',linhas:['Moldura: '+M.nome,md.p?'Passe-partout: '+PASSES[c.passe].nome.toLowerCase()+', '+md.p+' cm':'Sem passe-partout','Vidro: '+VIDROS[c.vidro].nome.toLowerCase(),'Medida final aproximada: '+virg(md.W)+' × '+virg(md.H)+' cm']};
 }
 function textoSimulacao(){
   const d=descrever(cfgAtual());
@@ -241,7 +307,7 @@ function textoSimulacao(){
 }
 function resumoFicha(){
   const c=cfgAtual(),md=medidas(c),M=MOLD[c.mold];
-  return'Simulei no provador: moldura '+M.nome+(md.p?', passe-partout '+PASSES[c.passe].nome.toLowerCase()+' de '+md.p+' cm':', sem passe-partout')+', vidro '+VIDROS[c.vidro].nome.toLowerCase()+'. Medida final de '+virg(md.W)+' × '+virg(md.H)+' cm.';
+  return'Simulei no provador: moldura '+M.nome+(md.p?', passe-partout '+PASSES[c.passe].nome.toLowerCase()+' de '+md.p+' cm':', sem passe-partout')+', vidro '+VIDROS[c.vidro].nome.toLowerCase()+'. Medida final aproximada de '+virg(md.W)+' × '+virg(md.H)+' cm.';
 }
 function construirProvador(){
   $('#moldGrid').innerHTML=MOLDURAS.map(M=>'<label class="mold"><input type="radio" name="moldura" value="'+M.id+'"'+(M.id===st.moldura?' checked':'')+'><span class="m-img"><img src="img/molduras/'+M.id+'.jpg" alt="" loading="lazy"></span><small>'+M.nome+'</small></label>').join('');
@@ -278,7 +344,7 @@ function atualizarProvador(){
     $('#provZap').href=zap(textoSimulacao());
     $$('input[name=passe]').forEach(i=>i.disabled=!!M.semPasse);
     $('#passeW').disabled=!!M.semPasse||st.passe==='nenhum';
-    $('#moldInfo').textContent=M.nome+' · perfil de '+virg(M.perfil)+' cm. '+M.desc;
+    $('#moldInfo').textContent=M.nome+' · '+GRUPOS_MOLD[M.grupo].toLowerCase()+'. '+M.desc;
     $('#vidroInfo').textContent=VIDROS[st.vidro].info;
     if(vistaAtual==='provador'||provNaTela)atualizarZap(false);
     memo.set('norart-provador2',Object.assign({},st,{arte:st.arte==='sua'?'abstrata':st.arte}));
@@ -321,9 +387,9 @@ function carregarFoto(f){
 
 /* ================= teste do olhar e demos de vidro ================= */
 const TESTE=[
-  {letra:'A',nome:'Barroca ouro velho, sem passe-partout',c:{mold:'barroca',passe:'nenhum',passeW:0,vidro:'nenhum'},certa:false,rot:'Compete com a obra',txt:'Os entalhes e o ouro pesado disputam atenção com as formas da pintura. O olhar se perde na moldura.'},
-  {letra:'B',nome:'Filete ouro com passe-partout marfim',c:{mold:'filete',passe:'marfim',passeW:7,vidro:'nenhum'},certa:true,rot:'Valoriza a peça',txt:'O filete conversa com os tons quentes e o passe-partout dá respiro. A pintura continua sendo a protagonista.'},
-  {letra:'C',nome:'Nogueira com passe-partout preto',c:{mold:'nogueira',passe:'preto',passeW:6,vidro:'nenhum'},certa:false,rot:'Tira o destaque',txt:'A madeira escura e o passe-partout preto fecham o conjunto e apagam a luz das cores da obra.'}
+  {letra:'A',nome:'Dourada barroca envelhecida, sem passe-partout',c:{mold:'barroca',passe:'nenhum',passeW:0,vidro:'nenhum'},certa:false,rot:'Compete com a obra',txt:'Os entalhes e o ouro pesado disputam atenção com as formas da pintura. O olhar se perde na moldura.'},
+  {letra:'B',nome:'Pinus natural com passe-partout marfim',c:{mold:'pinus',passe:'marfim',passeW:7,vidro:'nenhum'},certa:true,rot:'Valoriza a peça',txt:'A madeira clara conversa com os tons quentes e o passe-partout dá respiro. A pintura continua sendo a protagonista.'},
+  {letra:'C',nome:'Jacarandá escuro com passe-partout preto',c:{mold:'jacaranda',passe:'preto',passeW:6,vidro:'nenhum'},certa:false,rot:'Tira o destaque',txt:'A madeira escura e o passe-partout preto fecham o conjunto e apagam a luz das cores da obra.'}
 ];
 function ligarTeste(){
   const box=$('#teste'),ops=$('#testeOps'),fim=$('#testeFim');
@@ -345,32 +411,73 @@ function pintarTeste(){
 function pintarDemosVidro(){
   $$('[data-vidro-demo]').forEach(v=>{
     let q=v.querySelector('.quadro');if(!q){q=criarQuadro();q.style.transition='none';v.appendChild(q)}
-    encaixar(v,q,{mold:'preta',src:OBRAS.ipe.src,w:36,h:24,passe:'branco',passeW:4,vidro:v.dataset.vidroDemo},.78);
+    encaixar(v,q,{mold:'jacaranda',src:OBRAS.ipe.src,w:36,h:24,passe:'branco',passeW:4,vidro:v.dataset.vidroDemo},.78);
   });
 }
 
 /* ================= detalhe de produto ================= */
-let prodAtual=null,modoProd='quadro';
+let prodAtual=null,modoProd='foto';
+const MODOS_PROD=[['foto','Foto',1],['detalhe','Detalhe',2],['ambiente','Ambiente',3],['parede','Simulação'],['quadro','Com obra']];
 function renderProduto(id){
-  const M=MOLD[id];if(!M)return;prodAtual=id;
-  $('#prodMiga').textContent=M.nome;$('#prodLinha').textContent='Moldura · '+M.linha;$('#prodNome').textContent=M.nome;$('#prodDesc').textContent=M.desc;
-  const ficha=[['Perfil',virg(M.perfil)+' cm de largura'],['Acabamento',M.tom],['Linha',M.linha],['Indicação',M.indicacao],['Vidro sugerido',M.semPasse?'Sem vidro (para telas)':'Antirreflexo ou museu'],['Produção',M.prazo||'5 a 7 dias úteis']];
+  const M=MOLD[id];if(!M)return;
+  if(prodAtual!==id)modoProd='foto';prodAtual=id;
+  $('#prodMiga').textContent=M.nome;$('#prodLinha').textContent='Moldura · '+GRUPOS_MOLD[M.grupo];$('#prodNome').textContent=M.nome;$('#prodDesc').textContent=M.desc;
+  const ficha=[['Perfil',largura(M).replace('Perfil ','').replace(/^./,c=>c.toUpperCase())],['Acabamento',M.tom],['Estilo',GRUPOS_MOLD[M.grupo]],['Indicação',M.indicacao],['Vidro',M.espelho?'Montada com espelho cristal':'Comum, antirreflexo ou museu'],['Medidas','Sob medida para a sua obra']];
   $('#prodFicha').innerHTML=ficha.map(([a,b])=>'<dt>'+a+'</dt><dd>'+esc(b)+'</dd>').join('');
-  $('#prodZap').href=zap('Olá, Norart! Vi a moldura "'+M.nome+'" no site e gostaria de um orçamento.');
-  $('#prodProvar').onclick=()=>{st.moldura=id;if(M.semPasse)st.vidro='nenhum';sincronizarProvador()};
-  $('#prodMinis').innerHTML=[['quadro','Com obra'],['parede','Na parede'],['moldura','Moldura']].map(([k,n])=>'<button class="miniatura" type="button" data-modo="'+k+'" aria-pressed="'+(k===modoProd)+'">'+(k==='moldura'?'<img class="contem" src="img/molduras/'+id+'.jpg" alt="">':k==='parede'?'<img src="img/cena-sala.jpg" alt="">':'<img class="contem" src="'+OBRAS.abstrata.src+'" alt="">')+'<span>'+n+'</span></button>').join('');
-  $('#prodOutras').innerHTML=MOLDURAS.filter(m=>m.id!==id).slice(0,4).map((m,i)=>cardMoldura(m,i*.06)).join('');
+  $('#prodZap').href=zap('Olá, Norart! Vi a moldura "'+M.nome+'" no catálogo do site e gostaria de um orçamento.');
+  $('#prodProvar').onclick=()=>{st.moldura=id;sincronizarProvador()};
+  $('#prodMinis').innerHTML=MODOS_PROD.map(([k,n,f])=>'<button class="miniatura" type="button" data-modo="'+k+'" aria-pressed="'+(k===modoProd)+'">'+(f?'<img src="'+fotoMold(id,f+'p')+'" alt="" loading="lazy">':k==='parede'?'<img src="img/cena-sala.jpg" alt="">':'<img class="contem" src="'+OBRAS.abstrata.src+'" alt="">')+'<span>'+n+'</span></button>').join('');
+  const mesmo=MOLDURAS.filter(m=>m.id!==id&&m.grupo===M.grupo),outros=MOLDURAS.filter(m=>m.id!==id&&m.grupo!==M.grupo);
+  $('#prodOutras').innerHTML=mesmo.concat(outros).slice(0,4).map((m,i)=>cardMoldura(m,i*.06)).join('');
   observar($('[data-vista="produto"]'));
   pintarProduto();
 }
 function pintarProduto(){
   const palco=$('#prodPalco');if(!palco||!prodAtual||!palco.clientWidth)return;const M=MOLD[prodAtual];
   $$('#prodMinis .miniatura').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modoProd?'true':'false'));
+  const foto=MODOS_PROD.find(m=>m[0]===modoProd)[2];
+  palco.classList.toggle('palco--foto',!!foto);
+  if(foto){
+    const atual=palco.querySelector('img.foto-prod'),src=fotoMold(M.id,foto);
+    if(atual&&atual.getAttribute('src')===src)return;
+    palco.innerHTML='<img class="foto-prod" src="'+src+'" alt="Moldura '+esc(M.nome)+', '+esc(MODOS_PROD.find(m=>m[0]===modoProd)[1].toLowerCase())+'">';return;
+  }
   palco.innerHTML='';
-  if(modoProd==='moldura'){palco.innerHTML='<img src="img/molduras/'+M.id+'.jpg" alt="Moldura '+esc(M.nome)+'">';return}
-  const c={mold:M.id,src:OBRAS.abstrata.src,w:40,h:50,passe:M.semPasse?'nenhum':'branco',passeW:6,vidro:'nenhum'};
+  const c={mold:M.id,src:OBRAS.abstrata.src,w:40,h:50,passe:'branco',passeW:6,vidro:'nenhum'};
   if(modoProd==='parede'){const cena=document.createElement('div');cena.className='cena';palco.appendChild(cena);const q=montarCena(cena,'sala');q.style.transition='none';const md=medidas(c);const L=layoutCena('sala',palco.clientWidth,palco.clientHeight,md.W,md.H);aplicarQuadro(q,c,L.s,L);return}
   const q=criarQuadro();q.style.transition='none';palco.appendChild(q);encaixar(palco,q,c,.66);
+}
+
+/* ================= ficha de porta-retratos e bandejas ================= */
+function ligarItens(){
+  const dlg=$('#itemDlg');let cat=null,lista=[],k=0,foto=1;
+  const pintar=()=>{
+    const C=CATALOGO[cat],it=lista[k];
+    $('#itemImg').style.visibility='';$('#itemImg').src=fotoItem(cat,it.id,foto);$('#itemImg').alt=C.singular+' '+it.nome;
+    $$('#itemMinis button').forEach((b,i)=>{b.setAttribute('aria-pressed',i+1===foto?'true':'false');const im=b.querySelector('img');im.style.visibility='';im.src=fotoItem(cat,it.id,(i+1)+'p')});
+    $('#itemCat').textContent=C.singular+' · '+C.grupos[it.grupo];$('#itemNome').textContent=it.nome;$('#itemDesc').textContent=it.desc;
+    $('#itemMat').textContent=it.material;$('#itemUso').textContent=it.uso;
+    $('#itemZap').href=zap(msgItem(cat,it));
+    $('#itemPos').textContent=(k+1)+' de '+lista.length;
+  };
+  const abrir=(c,id)=>{
+    cat=c;const vis=$$('#grade-'+c+' .produto').filter(x=>!x.hidden).map(x=>x.querySelector('[data-id]').dataset.id);
+    lista=(vis.length&&vis.includes(id)?vis:CATALOGO[c].itens.map(i=>i.id)).map(i=>CATALOGO[c].porId[i]);
+    k=lista.findIndex(i=>i.id===id);foto=1;pintar();
+    if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+  };
+  const nav=d=>{k=(k+d+lista.length)%lista.length;foto=1;pintar()};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.item__abrir,.mini-item');if(!b)return;
+    if(b.classList.contains('mini-item')){location.hash=b.dataset.cat;setTimeout(()=>abrir(b.dataset.cat,b.dataset.id),60);return}
+    abrir(b.dataset.cat,b.dataset.id);
+  });
+  $('#itemMinis').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;foto=+b.dataset.foto;pintar()});
+  $('#itemFechar').addEventListener('click',()=>dlg.close());
+  $('#itemAnt').addEventListener('click',()=>nav(-1));$('#itemProx').addEventListener('click',()=>nav(1));
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1)});
+  addEventListener('hashchange',()=>{if(dlg.open&&location.hash.slice(1)!==cat)dlg.close()});
 }
 
 /* ================= projetos ================= */
@@ -452,7 +559,7 @@ function ligarFicha(){
   function proporcao(box,q,cotas){
     const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;const d=dados();
     const w=d.sem||!d.w?40:Math.max(5,d.w),h=d.sem||!d.h?50:Math.max(5,d.h);
-    const c={mold:'filete',src:(anexos[0]&&anexos[0].url)||OBRA_VAZIA,w,h,passe:'branco',passeW:Math.max(1.5,Math.min(w,h)*.08),vidro:'nenhum'};
+    const c={mold:'caixa-freijo',src:(anexos[0]&&anexos[0].url)||OBRA_VAZIA,w,h,passe:'branco',passeW:Math.max(1.5,Math.min(w,h)*.08),vidro:'nenhum'};
     const md=medidas(c),fr=cotas?.7:.82,s=Math.min(W*fr/md.W,H*fr/md.H),x=(W-md.W*s)/2-(cotas?12:0),y=(H-md.H*s)/2-(cotas?12:0);
     aplicarQuadro(q,c,s,{x,y});q.style.position='absolute';
     if(cotas){
@@ -588,8 +695,10 @@ function statusLoja(){
 const MSG_GERAL='Olá, Norart! Vim pelo site e gostaria de um orçamento.';
 const CTX={
   inicio:[MSG_GERAL,'Fale com a Norart'],
-  produtos:['Olá, Norart! Vi os produtos no site e gostaria de um orçamento.','Orçar produtos'],
-  produto:[()=>'Olá, Norart! Vi a moldura "'+(MOLD[prodAtual]||MOLDURAS[0]).nome+'" no site e gostaria de um orçamento.',()=>'Orçar '+(MOLD[prodAtual]||MOLDURAS[0]).nome],
+  produtos:['Olá, Norart! Vi o catálogo de molduras no site e gostaria de um orçamento.','Orçar molduras'],
+  produto:[()=>'Olá, Norart! Vi a moldura "'+(MOLD[prodAtual]||MOLDURAS[0]).nome+'" no catálogo do site e gostaria de um orçamento.',()=>'Orçar '+(MOLD[prodAtual]||MOLDURAS[0]).nome],
+  'porta-retratos':['Olá, Norart! Vi os porta-retratos no catálogo do site e gostaria de saber valores e disponibilidade.','Consultar porta-retratos'],
+  bandejas:['Olá, Norart! Vi as bandejas no catálogo do site e gostaria de saber valores e disponibilidade.','Consultar bandejas'],
   provador:[textoSimulacao,'Orçar esta simulação'],
   projetos:['Olá, Norart! Vi os projetos no site e gostaria de algo parecido.','Quero um projeto assim'],
   sobre:[MSG_GERAL,'Fale com a Norart'],
@@ -633,6 +742,7 @@ construirProvador();
 ligarProvador();
 ligarTeste();
 ligarProjetos();
+ligarItens();
 ligarFicha();
 vigiarProvadorHome();
 statusLoja();setInterval(statusLoja,60000);

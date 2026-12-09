@@ -693,7 +693,7 @@ html.anima .rv-linha.visto{transform:scaleX(1)}
 .sug[aria-pressed="true"]::before{transform:rotate(45deg)}
 
 .parede{display:grid;place-items:center;min-height:240px;padding:28px;background:radial-gradient(110% 90% at 50% 25%,#F8F5F0 0%,#E8E0D5 100%);cursor:pointer}
-.parede__moldura{display:grid;justify-items:center;gap:6px;width:min(100%,380px);padding:30px 24px;text-align:center;border:16px solid;border-image:url("img/molduras/filete.jpg") 98 stretch;background:#FBF9F5 linear-gradient(90deg,var(--linha-2) 50%,transparent 0) 0 0/14px 1px repeat-x;box-shadow:0 22px 34px -20px rgba(40,28,18,.45);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.parede__moldura{display:grid;justify-items:center;gap:6px;width:min(100%,380px);padding:30px 24px;text-align:center;border:16px solid;border-image:url("img/molduras/dourada-larga.jpg") 150 stretch;background:#FBF9F5 linear-gradient(90deg,var(--linha-2) 50%,transparent 0) 0 0/14px 1px repeat-x;box-shadow:0 22px 34px -20px rgba(40,28,18,.45);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .parede__moldura svg{width:28px;height:28px;color:var(--texto-2);transition:transform .5s var(--ease)}
 .parede__moldura b{font-weight:400;font-size:1.05rem}
 .parede__moldura small{font-size:.78rem;color:var(--texto-3)}
@@ -852,3 +852,82 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
 @media (max-width:1100px){.circ-insta{--S:120px}}
 @media (max-width:900px){.insta{grid-template-columns:1fr}.circ-insta{--S:min(150px,20vw)}}
 @media (max-width:520px){.insta__circulos{grid-template-columns:repeat(2,minmax(0,1fr))}.circ-insta{--S:130px}}
+
+/* ================= Catálogo (molduras, porta-retratos e bandejas) ================= */
+/* cartão com foto de produto; no hover entra a foto ambientada */
+.produto--foto{position:relative}
+.produto--foto .produto__img{aspect-ratio:4/5;background:#F3EFE9}
+.produto--bandejas .produto__img{aspect-ratio:4/3}
+.produto--foto .produto__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+.produto--foto:hover .produto__img img{transform:scale(1.035)}
+.produto__alt{opacity:0}
+.produto--foto:hover .produto__alt{opacity:1}
+.produto--foto .produto__selo{z-index:1}
+@media (hover:none){.produto__alt{display:none}}
+.produtos--catalogo{gap:clamp(12px,1.6vw,22px)}
+/* porta-retratos e bandejas: o nome abre a ficha e o cartão todo é clicável */
+.produto.item{cursor:pointer}
+.item__abrir{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.item__abrir::after{content:"";position:absolute;inset:0;z-index:2}
+.item__abrir:focus-visible{outline:none}
+.produto.item:has(.item__abrir:focus-visible){outline:1.5px solid var(--marrom);outline-offset:3px}
+.produto__zap{position:relative;z-index:3;text-decoration:none}
+.produto__zap:hover{background:#1E6B47!important}
+.filtros--sub{margin:0 0 clamp(24px,3vw,36px)}
+.filtros-linha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.ver-tambem{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-3)}
+.catalogo-nota{margin:clamp(24px,3vw,36px) 0 0;font-size:.86rem;color:var(--texto-3);max-width:72ch}
+
+/* detalhe da moldura: fotos reais + simulação */
+.galeria-prod__palco{aspect-ratio:4/5;max-height:80vh;width:100%}
+.galeria-prod__palco>img.foto-prod{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;animation:entrarVista .5s var(--ease)}
+.miniaturas{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.miniatura span{left:3px;bottom:3px;padding:1px 4px;font-size:.5rem;letter-spacing:.06em}}
+
+/* início: presentes e decoração */
+.presentes__grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.presente{display:grid;grid-template-rows:auto 1fr;background:var(--branco);border:1px solid var(--linha)}
+.presente__foto{display:block;aspect-ratio:4/3;overflow:hidden;background:#E9E3DA}
+.presente__foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.presente:hover .presente__foto img{transform:scale(1.04)}
+.presente__txt{display:grid;gap:14px;align-content:start;padding:clamp(22px,3vw,38px)}
+.presente__conta{margin:0;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--texto-3)}
+.presente h3{margin:0;font-size:clamp(1.7rem,2.6vw,2.3rem);font-weight:300;line-height:1.1}
+.presente h3 a{text-decoration:none}
+.presente__txt>p:not(.presente__conta){margin:0;color:var(--texto-2);max-width:48ch}
+.presente .link{justify-self:start;margin-top:4px}
+.mini-itens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.mini-item{display:grid;gap:7px;align-content:start;padding:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer}
+.mini-item img{width:100%;aspect-ratio:1;object-fit:cover;background:#F3EFE9;border:1px solid var(--linha);transition:border-color .3s}
+.mini-item:hover img{border-color:var(--texto)}
+.mini-item span{font-size:.72rem;line-height:1.3;color:var(--texto-2)}
+@media (max-width:860px){.presentes__grade{grid-template-columns:1fr}}
+@media (max-width:420px){.mini-itens{gap:6px}.mini-item span{font-size:.64rem}}
+
+/* páginas de porta-retratos e bandejas: como comprar */
+.como{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.como__passos{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha-2)}
+.como__passos li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--linha-2)}
+.como__passos small{grid-row:span 2;font-family:var(--ff-serif);font-style:italic;font-size:1.7rem;line-height:1;color:var(--marrom)}
+.como__passos b{font-weight:400;font-size:1.1rem}
+.como__passos span{color:var(--texto-2);font-size:.92rem}
+@media (max-width:860px){.como{grid-template-columns:1fr}}
+.ladrilhos--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ladrilhos--2 .ladrilho{aspect-ratio:4/3}
+@media (max-width:600px){.ladrilhos--2 .ladrilho{aspect-ratio:3/4}}
+
+/* ficha de porta-retrato ou bandeja */
+.item-dlg[open]{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:min(720px,calc(100% - 24px))}
+.item-dlg .lb__foto{background:#F3EFE9}
+.item-dlg .lb__foto img{object-fit:cover}
+.item-dlg .lb__info{gap:14px}
+.item-dlg .lb__info>.btn{justify-self:start;align-self:start}
+.item-dlg__minis{display:grid;grid-template-columns:repeat(3,minmax(0,92px));gap:8px}
+.item-dlg__minis button{position:relative;aspect-ratio:1;padding:0;border:1px solid var(--linha);background:#F5F2ED;cursor:pointer;overflow:hidden;transition:border-color .3s}
+.item-dlg__minis button[aria-pressed="true"]{border-color:var(--texto);box-shadow:inset 0 0 0 1px var(--texto)}
+.item-dlg__minis img{width:100%;height:100%;object-fit:cover}
+.item-dlg__minis span{position:absolute;left:5px;bottom:4px;padding:1px 5px;background:rgba(255,255,255,.85);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-2)}
+.item-dlg .lb__nav{align-items:center}
+.item-dlg__pos{flex:1;text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-3)}
+@media (max-width:760px){.item-dlg[open]{grid-template-columns:1fr;height:auto;overflow-y:auto}.item-dlg .lb__foto{aspect-ratio:1}.item-dlg__minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.produto--foto .produto__img img,.presente__foto img{transition:none}.produto--foto:hover .produto__img img,.presente:hover .presente__foto img{transform:none}.galeria-prod__palco>img.foto-prod{animation:none}}
