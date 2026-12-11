@@ -1,6 +1,6 @@
 # Norart · Molduras, vidros e decoração
 
-Proposta de layout do site institucional da **Norart**, loja de molduras, vidros e espelhos sob medida na Asa Sul, em Brasília (desde 1998).
+Proposta de layout do site institucional da **Norart**, loja de molduras, vidros e espelhos sob medida na Asa Sul, em Brasília (desde 2002, sob a direção de Miriam e Marcos).
 
 Site estático em HTML, CSS e JavaScript puros, sem frameworks e sem etapa de instalação.
 

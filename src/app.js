@@ -749,7 +749,7 @@ statusLoja();setInterval(statusLoja,60000);
 $$('[data-zap="geral"]').forEach(a=>a.href=zap(MSG_GERAL));
 $$('[data-copiar]').forEach(b=>b.addEventListener('click',()=>copiar(b.dataset.copiar)));
 $$('[data-zap-msg]').forEach(a=>a.href=zap(a.dataset.zapMsg));
-(function anosNorart(){const el=$('#anosNorart');if(!el)return;const n=Math.max(28,new Date().getFullYear()-1998);el.dataset.conta=n;el.textContent=n})();
+(function anosNorart(){const el=$('#anosNorart');if(!el)return;const n=Math.max(24,new Date().getFullYear()-2002);el.dataset.conta=n;el.textContent=n})();
 (function ligarMitos(){
   const cards=$$('.mito'),vistos=new Set(),placar=$('#mitosPlacar');if(!cards.length)return;
   const atualizar=()=>{
