@@ -66,7 +66,7 @@ const CATALOGO={
     ]
   },
   bandejas:{
-    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',extra:['Medidas','Também fazemos sob medida'],
+    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',extra:['Mais opções','Outros modelos na loja e também sob medida'],
     grupos:{espelhadas:'Espelho e vidro',pes:'Com pés',madeira:'Madeira'},
     itens:[
       {id:'espelhada',nome:'Espelhada',grupo:'espelhadas',material:'Espelho com bordas de vidro',desc:'Fundo e laterais retas em espelho, com bordas de vidro aparentes. Multiplica a luz e organiza perfumes, cremes e sabonetes no banheiro ou na penteadeira.',uso:'Banheiros, lavabos e penteadeiras'},
