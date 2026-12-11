@@ -50,7 +50,7 @@ const largura=M=>M.perfil>=6.5?'Perfil largo':M.perfil>=4?'Perfil médio':'Perfi
    termina num pedido pelo WhatsApp. */
 const CATALOGO={
   'porta-retratos':{
-    singular:'Porta-retrato',artigo:'o porta-retrato',pasta:'img/catalogo/porta-retratos/',
+    singular:'Porta-retrato',artigo:'o porta-retrato',pasta:'img/catalogo/porta-retratos/',extra:['Mais opções','Outros modelos, tamanhos e cores na loja'],
     grupos:{texturas:'Texturas',cores:'Cores',classicos:'Clássicos'},
     itens:[
       {id:'tweed',nome:'Tweed Preto e Branco',grupo:'texturas',material:'Tecido tweed com fios dourados',desc:'Revestido em tecido tipo tweed, com trama preta e branca e fios dourados. Lembra a alfaiataria clássica e traz textura para estantes e mesas.',uso:'Estantes, escritórios e closets'},
@@ -66,7 +66,7 @@ const CATALOGO={
     ]
   },
   bandejas:{
-    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',
+    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',extra:['Medidas','Também fazemos sob medida'],
     grupos:{espelhadas:'Espelho e vidro',pes:'Com pés',madeira:'Madeira'},
     itens:[
       {id:'espelhada',nome:'Espelhada',grupo:'espelhadas',material:'Espelho com bordas de vidro',desc:'Fundo e laterais retas em espelho, com bordas de vidro aparentes. Multiplica a luz e organiza perfumes, cremes e sabonetes no banheiro ou na penteadeira.',uso:'Banheiros, lavabos e penteadeiras'},
@@ -456,7 +456,7 @@ function ligarItens(){
     $('#itemImg').style.visibility='';$('#itemImg').src=fotoItem(cat,it.id,foto);$('#itemImg').alt=C.singular+' '+it.nome;
     $$('#itemMinis button').forEach((b,i)=>{b.setAttribute('aria-pressed',i+1===foto?'true':'false');const im=b.querySelector('img');im.style.visibility='';im.src=fotoItem(cat,it.id,(i+1)+'p')});
     $('#itemCat').textContent=C.singular+' · '+C.grupos[it.grupo];$('#itemNome').textContent=it.nome;$('#itemDesc').textContent=it.desc;
-    $('#itemMat').textContent=it.material;$('#itemUso').textContent=it.uso;
+    $('#itemMat').textContent=it.material;$('#itemUso').textContent=it.uso;$('#itemExtraT').textContent=C.extra[0];$('#itemExtra').textContent=C.extra[1];
     $('#itemZap').href=zap(msgItem(cat,it));
     $('#itemPos').textContent=(k+1)+' de '+lista.length;
   };

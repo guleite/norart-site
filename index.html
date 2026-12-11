@@ -972,6 +972,14 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
 .item-dlg__pos{flex:1;text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-3)}
 @media (max-width:760px){.item-dlg[open]{grid-template-columns:1fr;height:auto;overflow-y:auto}.item-dlg .lb__foto{aspect-ratio:1}.item-dlg__minis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.produto--foto .produto__img img,.presente__foto img{transition:none}.produto--foto:hover .produto__img img,.presente:hover .presente__foto img{transform:none}.galeria-prod__palco>img.foto-prod{animation:none}}
+
+/* "isto é só uma amostra": cartela ampla e sob medida */
+.mais-loja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-top:clamp(36px,5vw,64px);padding:clamp(26px,4vw,52px);background:var(--fundo-2);border:1px solid var(--linha)}
+.mais-loja h3{margin:0;max-width:22ch;font-size:clamp(1.7rem,3.2vw,2.7rem);font-weight:300;line-height:1.1;letter-spacing:-.02em}
+.mais-loja p{margin:14px 0 0;max-width:62ch;color:var(--texto-2)}
+.mais-loja .tipo__chips{margin-top:18px}
+.mais-loja .tipo__chips span{background:var(--fundo)}
+@media (max-width:760px){.mais-loja{grid-template-columns:1fr}.mais-loja .btn{justify-self:start}}
 </style>
 </head>
 <body>
@@ -1098,7 +1106,7 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
           <p class="rotulo rv">Seleção</p>
           <h2 class="h2 rv">Molduras para <em>cada obra.</em></h2>
         </div>
-        <a class="link cab__acao rv" href="#produtos">Ver as 12 molduras <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="link cab__acao rv" href="#produtos">Ver o catálogo de molduras <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
       </div>
       <div class="produtos" id="selecaoHome"></div>
     </div>
@@ -1117,9 +1125,9 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
         <article class="presente rv">
           <a class="presente__foto rv-img" href="#porta-retratos" tabindex="-1" aria-hidden="true"><img src="img/catalogo/porta-retratos/madreperola-3.jpg" alt="" loading="lazy"></a>
           <div class="presente__txt">
-            <p class="presente__conta">10 modelos</p>
+            <p class="presente__conta">Seleção da loja</p>
             <h3><a href="#porta-retratos">Porta-retratos</a></h3>
-            <p>Tweed, palhinha, madrepérola, couro, juta e cores vivas para as fotos que merecem ficar à vista.</p>
+            <p>Tweed, palhinha, madrepérola, couro, juta e cores vivas, e muitos outros modelos na loja.</p>
             <div class="mini-itens" data-vitrine="porta-retratos" data-ids="tweed,palhinha-marinho,couro-caramelo,amarelo"></div>
             <a class="link" href="#porta-retratos">Ver porta-retratos <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
           </div>
@@ -1127,9 +1135,9 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
         <article class="presente rv" style="--d:.1s">
           <a class="presente__foto rv-img" href="#bandejas" tabindex="-1" aria-hidden="true"><img src="img/catalogo/bandejas/branca-pes-dourados-3.jpg" alt="" loading="lazy"></a>
           <div class="presente__txt">
-            <p class="presente__conta">10 modelos</p>
+            <p class="presente__conta">Também sob medida</p>
             <h3><a href="#bandejas">Bandejas</a></h3>
-            <p>Espelhadas, de vidro, de madeira e com pés dourados, para organizar perfumes, servir drinks ou compor a mesa de centro.</p>
+            <p>Espelhadas, de vidro, de madeira e com pés dourados, também feitas sob medida para o seu espaço.</p>
             <div class="mini-itens" data-vitrine="bandejas" data-ids="espelhada,madeira-pes-dourados,preta-fume,madeira-mel"></div>
             <a class="link" href="#bandejas">Ver bandejas <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
           </div>
@@ -1263,8 +1271,8 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
   <section class="secao" data-grupo="molduras">
     <div class="wrap">
       <div class="cab">
-        <div><p class="rotulo rv">Catálogo de molduras</p><h2 class="h2 rv">Doze molduras, <em>muitas combinações.</em></h2></div>
-        <p class="lead rv" style="--d:.1s">Clássicas douradas, madeiras e cores. Toque em uma moldura para ver as fotos, simular na parede e pedir orçamento pelo WhatsApp.</p>
+        <div><p class="rotulo rv">Catálogo de molduras</p><h2 class="h2 rv">Uma amostra <em>da nossa cartela.</em></h2></div>
+        <p class="lead rv" style="--d:.1s">Algumas das molduras que você encontra na loja: clássicas douradas, madeiras e cores. Toque em uma moldura para ver as fotos, simular na parede e pedir orçamento pelo WhatsApp.</p>
       </div>
       <div class="filtros filtros--sub rv" role="group" aria-label="Filtrar molduras por estilo" data-alvo="gradeMolduras" data-attr="linha">
         <button class="filtro" type="button" data-subfiltro="todos" aria-pressed="true">Todas</button>
@@ -1274,6 +1282,14 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
       </div>
       <div class="produtos produtos--catalogo" id="gradeMolduras"></div>
       <p class="catalogo-nota rv">Catálogo para consulta: não vendemos pelo site. Cada moldura é cortada sob medida para a sua obra, e o orçamento é feito pela nossa equipe.</p>
+      <div class="mais-loja rv">
+        <div>
+          <h3>Isto é só uma amostra. <em>Na loja, a cartela é enorme.</em></h3>
+          <p>Temos muitos outros perfis, larguras, cores, texturas e acabamentos, dos mais clássicos aos mais modernos. Se você imaginou uma moldura, a gente tem, ou ajuda você a encontrar a ideal para a sua obra.</p>
+          <div class="tipo__chips"><span>Outros perfis</span><span>Larguras</span><span>Cores</span><span>Texturas</span><span>Acabamentos</span></div>
+        </div>
+        <a class="btn btn--escuro" data-zap-msg="Olá, Norart! Vi as molduras no site e gostaria de conhecer outras opções da cartela." href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Ver mais opções</a>
+      </div>
     </div>
   </section>
 
@@ -1388,7 +1404,7 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
       <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span>Porta-retratos</span></nav>
       <div class="grade">
         <h1 class="h1 rv">Porta-<em>retratos</em></h1>
-        <p class="lead rv" style="--d:.1s">Texturas, cores e clássicos para as fotos que merecem ficar à vista. Toque em uma peça para ver mais fotos e peça pelo WhatsApp.</p>
+        <p class="lead rv" style="--d:.1s">Uma seleção dos porta-retratos da loja: texturas, cores e clássicos para as fotos que merecem ficar à vista. Toque em uma peça para ver mais fotos e peça pelo WhatsApp.</p>
       </div>
       <div class="filtros" role="group" aria-label="Filtrar porta-retratos" data-alvo="grade-porta-retratos" data-attr="tipo" style="margin-top:36px">
         <button class="filtro" type="button" data-subfiltro="todos" aria-pressed="true">Todos</button>
@@ -1402,6 +1418,14 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
   <section class="secao--curta">
     <div class="wrap">
       <div class="produtos produtos--catalogo" id="grade-porta-retratos"></div>
+      <div class="mais-loja rv">
+        <div>
+          <h3>Na loja tem muito mais. <em>Outros modelos, tamanhos e cores.</em></h3>
+          <p>Os porta-retratos do site são só uma parte do que temos. Na loja da Asa Sul você encontra muitos outros modelos, em vários tamanhos, cores e materiais. Chame no WhatsApp e peça fotos das opções.</p>
+          <div class="tipo__chips"><span>Outros modelos</span><span>Tamanhos</span><span>Cores</span><span>Materiais</span></div>
+        </div>
+        <a class="btn btn--escuro" data-zap-msg="Olá, Norart! Vi os porta-retratos no site e gostaria de ver outros modelos disponíveis na loja." href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Ver outros modelos</a>
+      </div>
     </div>
   </section>
 
@@ -1439,7 +1463,7 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
       <nav class="miga" aria-label="Você está em"><a href="#inicio">Início</a><span>Bandejas</span></nav>
       <div class="grade">
         <h1 class="h1 rv">Bandejas</h1>
-        <p class="lead rv" style="--d:.1s">Espelhadas, de vidro, de madeira e com pés dourados, para organizar, servir e decorar. Toque em uma peça para ver mais fotos e peça pelo WhatsApp.</p>
+        <p class="lead rv" style="--d:.1s">Espelhadas, de vidro, de madeira e com pés dourados, para organizar, servir e decorar, e também feitas sob medida. Toque em uma peça para ver mais fotos e peça pelo WhatsApp.</p>
       </div>
       <div class="filtros" role="group" aria-label="Filtrar bandejas" data-alvo="grade-bandejas" data-attr="tipo" style="margin-top:36px">
         <button class="filtro" type="button" data-subfiltro="todos" aria-pressed="true">Todas</button>
@@ -1453,6 +1477,14 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
   <section class="secao--curta">
     <div class="wrap">
       <div class="produtos produtos--catalogo" id="grade-bandejas"></div>
+      <div class="mais-loja rv">
+        <div>
+          <h3>Precisa de outro tamanho? <em>A gente faz sob medida.</em></h3>
+          <p>Além dos modelos do catálogo, a Norart produz bandejas sob medida. Você escolhe o tamanho, o formato e o acabamento, em espelho, vidro ou madeira, para caber certinho no aparador, no lavabo ou na penteadeira.</p>
+          <div class="tipo__chips"><span>Tamanho</span><span>Formato</span><span>Espelho ou vidro</span><span>Madeira</span><span>Pés</span></div>
+        </div>
+        <a class="btn btn--escuro" data-zap-msg="Olá, Norart! Gostaria de um orçamento de bandeja sob medida." href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir sob medida</a>
+      </div>
     </div>
   </section>
 
@@ -1923,7 +1955,7 @@ html.anima .manifesto__in.visto .circulo path{stroke-dashoffset:0}
       <button type="button" data-foto="2" aria-pressed="false"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Detalhe</span></button>
       <button type="button" data-foto="3" aria-pressed="false"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Ambiente</span></button>
     </div>
-    <dl><dt>Material</dt><dd id="itemMat"></dd><dt>Onde usar</dt><dd id="itemUso"></dd><dt>Valores</dt><dd>Sob consulta pelo WhatsApp</dd></dl>
+    <dl><dt>Material</dt><dd id="itemMat"></dd><dt>Onde usar</dt><dd id="itemUso"></dd><dt id="itemExtraT"></dt><dd id="itemExtra"></dd><dt>Valores</dt><dd>Sob consulta pelo WhatsApp</dd></dl>
     <a class="btn btn--escuro" id="itemZap" href="https://wa.me/5561981532529" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-zap"/></svg>Pedir pelo WhatsApp</a>
     <div class="lb__nav"><button class="icone-btn" type="button" id="itemAnt" aria-label="Peça anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button><span class="item-dlg__pos" id="itemPos"></span><button class="icone-btn" type="button" id="itemProx" aria-label="Próxima peça"><svg aria-hidden="true"><use href="#i-dir"/></svg></button></div>
   </div>
@@ -1983,7 +2015,7 @@ const largura=M=>M.perfil>=6.5?'Perfil largo':M.perfil>=4?'Perfil médio':'Perfi
    termina num pedido pelo WhatsApp. */
 const CATALOGO={
   'porta-retratos':{
-    singular:'Porta-retrato',artigo:'o porta-retrato',pasta:'img/catalogo/porta-retratos/',
+    singular:'Porta-retrato',artigo:'o porta-retrato',pasta:'img/catalogo/porta-retratos/',extra:['Mais opções','Outros modelos, tamanhos e cores na loja'],
     grupos:{texturas:'Texturas',cores:'Cores',classicos:'Clássicos'},
     itens:[
       {id:'tweed',nome:'Tweed Preto e Branco',grupo:'texturas',material:'Tecido tweed com fios dourados',desc:'Revestido em tecido tipo tweed, com trama preta e branca e fios dourados. Lembra a alfaiataria clássica e traz textura para estantes e mesas.',uso:'Estantes, escritórios e closets'},
@@ -1999,7 +2031,7 @@ const CATALOGO={
     ]
   },
   bandejas:{
-    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',
+    singular:'Bandeja',artigo:'a bandeja',pasta:'img/catalogo/bandejas/',extra:['Medidas','Também fazemos sob medida'],
     grupos:{espelhadas:'Espelho e vidro',pes:'Com pés',madeira:'Madeira'},
     itens:[
       {id:'espelhada',nome:'Espelhada',grupo:'espelhadas',material:'Espelho com bordas de vidro',desc:'Fundo e laterais retas em espelho, com bordas de vidro aparentes. Multiplica a luz e organiza perfumes, cremes e sabonetes no banheiro ou na penteadeira.',uso:'Banheiros, lavabos e penteadeiras'},
@@ -2389,7 +2421,7 @@ function ligarItens(){
     $('#itemImg').style.visibility='';$('#itemImg').src=fotoItem(cat,it.id,foto);$('#itemImg').alt=C.singular+' '+it.nome;
     $$('#itemMinis button').forEach((b,i)=>{b.setAttribute('aria-pressed',i+1===foto?'true':'false');const im=b.querySelector('img');im.style.visibility='';im.src=fotoItem(cat,it.id,(i+1)+'p')});
     $('#itemCat').textContent=C.singular+' · '+C.grupos[it.grupo];$('#itemNome').textContent=it.nome;$('#itemDesc').textContent=it.desc;
-    $('#itemMat').textContent=it.material;$('#itemUso').textContent=it.uso;
+    $('#itemMat').textContent=it.material;$('#itemUso').textContent=it.uso;$('#itemExtraT').textContent=C.extra[0];$('#itemExtra').textContent=C.extra[1];
     $('#itemZap').href=zap(msgItem(cat,it));
     $('#itemPos').textContent=(k+1)+' de '+lista.length;
   };
